@@ -1,0 +1,83 @@
+/* The workbench page's own rules: layout and form fields.
+   Every color, font, radius and spacing value is a --bwai-* token from
+   src/brand/bwai.css (bwai-brand kit 1.1.0). No color values are written here.
+   Mobile-first: the base rules are for a 390px phone. */
+
+/* .bwai-surface on <body> has min-height: 100%, which needs a sized parent. */
+html { height: 100%; }
+body { margin: 0; }
+
+.wb-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bwai-space-5);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--bwai-space-4) var(--bwai-space-5);
+}
+
+.wb-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bwai-space-4);
+}
+
+/* Date and tone: stacked on a phone, side by side above the kit's 640px breakpoint. */
+.wb-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bwai-space-4);
+}
+
+.wb-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bwai-space-2);
+  min-width: 0;
+}
+
+.wb-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--bwai-text-muted);
+}
+
+/* The kit has no form-field class (noted in PARKING_LOT.md). Fields are flat:
+   the inset surface, a hairline border, no gradient and no glow. The focus
+   ring comes from the kit's .bwai-focusable class. */
+.wb-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--bwai-space-2) var(--bwai-space-3);
+  background: var(--bwai-surface-inset);
+  border: var(--bwai-stroke-hairline) solid var(--bwai-border-card);
+  border-radius: var(--bwai-radius-chip);
+  color: var(--bwai-text-body);
+  font-family: var(--bwai-font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+textarea.wb-input { resize: vertical; }
+
+.wb-actions { display: flex; }
+.wb-busy { cursor: progress; }
+
+.wb-alert {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bwai-space-2);
+}
+
+/* Keeps the draft's own line breaks, and wraps a long word on a phone. */
+.wb-draft {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 641px) {
+  .wb-main { padding: 0 var(--bwai-space-7) var(--bwai-space-5); }
+  .wb-row { grid-template-columns: 1fr 1fr; }
+}
