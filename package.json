@@ -8,8 +8,8 @@
     "build": "npm run build:server && npm run build:page",
     "build:server": "tsc -p tsconfig.server.json",
     "build:page": "tsc -b && vite build",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.server.json",
-    "start": "node dist-server/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.test.json",
+    "start": "node --env-file-if-exists=.env dist-server/index.js",
     "test": "vitest run",
     "lint": "oxlint",
     "preview": "vite preview"
