@@ -42,3 +42,10 @@ A small companion app to GigHold: an Express API in TypeScript that drafts a sho
 ## Versions (record at A3.1 and at each later install)
 
 - node: 24.21.0
+- npm: 11.19.0
+- vite: 8.4.0
+- react: 19.3.1
+- express: 5.3.0
+- @anthropic-ai/sdk: 1.14.0
+- typescript: 7.0.2
+- vitest: 5.1.2
