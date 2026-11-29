@@ -112,7 +112,7 @@ Every error body is built by one helper and has a fixed shape (`server/app.ts:79
 
 **The caller's text is data.** The validated facts are written as JSON between `<event_facts>` and `</event_facts>` in the user message (`server/prompt.ts:13-14`, `:24-29`). Only the validated object reaches the builder (`server/app.ts:197`, `server/validate.ts:87-91`).
 
-**How `<` and `>` are neutralized.** After `JSON.stringify`, every `<` becomes `<` and every `>` becomes `>` (`server/prompt.ts:25-27`). Those are valid JSON escapes, so the block still parses back to the caller's exact text, but the text can no longer contain a literal tag. The only closing tag in the message is the one the builder writes. Test T2 proves it (`tests/app.test.ts:55-103`).
+**How `<` and `>` are neutralized.** After `JSON.stringify`, every `<` becomes `\u003c` and every `>` becomes `\u003e` (`server/prompt.ts:25-27`). Those are valid JSON escapes, so the block still parses back to the caller's exact text, but the text can no longer contain a literal tag. The only closing tag in the message is the one the builder writes. Test T2 proves it (`tests/app.test.ts:55-103`).
 
 **Caps.**
 

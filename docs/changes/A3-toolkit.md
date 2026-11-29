@@ -87,6 +87,15 @@ Run by Blake against https://gighold-toolkit.onrender.com, with Render deploying
 
 **Still to do after the merge:** Blake switches Render's branch to `main` and reruns X1 on the merge commit.
 
+## After the merge (2026-11-29)
+
+Added after A3 was accepted. The lines above are left as they were written at A3.4.
+
+- A3.4, described above as "this step, not yet committed", is commit `e556b13`.
+- A3 was accepted and merged into `main` on 2026-11-28 as `3df5917` (`--no-ff`).
+- The step listed above as still to do is done. On 2026-11-28 Blake switched Render's branch to `main`, which deployed `3df5917`, and reran X1 on it: `/health` reported `3df5917`, and `/api/copy` without the key returned 401.
+- On 2026-11-29 a docs-only commit restored the backslashes in the two escapes on README line 115, which had read as a bare `<` and `>`, and added this section. No code changed.
+
 ## How to roll it back
 
 From quickest to most thorough. Blake does each of these; none needs a code change.
